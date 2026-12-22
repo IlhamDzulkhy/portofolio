@@ -1,486 +1,665 @@
-<!DOCTYPE HTML>
-<!--
-	Solid State by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Portofolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-		
-		<style>
-			/* Efek Scroll Mulus dari tombol "Next" */
-			html {
-				scroll-behavior: smooth;
-			}
-			
-			/* Memaksa 4 Kotak Galeri jadi 2x2 di layar HP bergaya "Card" presisi */
-			@media screen and (max-width: 736px) {
-				#four .features {
-					display: grid !important;
-					grid-template-columns: repeat(2, 1fr) !important;
-					gap: 12px !important; /* Jarak antar kotak */
-				}
-				#four .features article {
-					width: 100% !important;
-					margin: 0 !important;
-					padding: 0 !important; /* Hapus padding agar gambar bisa ngepres 100% ke ujung */
-					border-radius: 8px !important; /* Lengkungkan sudut luar kotak */
-					overflow: hidden !important; /* Potong paksa gambar yang keluar dari lengkungan */
-					display: flex !important;
-					flex-direction: column !important;
-				}
-				
-				/* FIX: Gambar benar-benar menyentuh ujung bingkai */
-				#four .features article .image {
-					display: block !important;
-					width: 100% !important;
-					margin: 0 !important;
-					border-radius: 0 !important; 
-				}
-				#four .features article .image img {
-					width: 100% !important;
-					height: 110px !important; /* Paksa tinggi gambar seragam agar rapi sejajar */
-					display: block !important;
-					object-fit: cover !important; 
-				}
-				
-				/* Padding hanya diberikan pada Teks dan Tombol agar tidak menempel ke pinggir */
-				#four .features article h3 {
-					font-size: 0.85em !important;
-					margin: 12px 10px 5px 10px !important;
-				}
-				#four .features article p {
-					font-size: 0.7em !important;
-					line-height: 1.4 !important;
-					margin: 0 10px 10px 10px !important;
-					flex-grow: 1 !important; /* Mendorong tombol selalu sejajar di bawah */
-				}
-				#four .features article .special {
-					font-size: 0.65em !important;
-					margin: 0 10px 12px 10px !important;
-					align-self: flex-start !important;
-				}
-			}
-			/* FIX: Memaksa foto bulat (spotlight) tetap presisi dan tidak lonjong */
-			.wrapper.spotlight .image img {
-				aspect-ratio: 1 / 1 !important;
-				object-fit: cover !important;
-			}
-			/* =================================================== */
-			/* EFEK HOLOGRAM 3D KOMPLEKS (TANPA BACKGROUND HITAM)  */
-			/* =================================================== */
-			
-			/* 1. MENGHAPUS LINGKARAN HITAM BAWAAN TEMPLATE */
-			.wrapper.spotlight .image.holo-container {
-				background: transparent !important;
-				border: none !important;
-				border-radius: 0 !important;
-				box-shadow: none !important;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				perspective: 1200px; /* Jarak pandang kamera 3D */
-				overflow: visible !important;
-				width: 250px !important;
-			}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilham Dzulkhy — Smart City Information System · Web, AI &amp; Web3</title>
+  <meta name="description" content="Portofolio resmi Ilham Dzulkhy — Mahasiswa S1 Sistem Informasi Terapan Kota Cerdas Universitas Telkom, Marketing Crew Research Division, Campus Ambassador, Web Developer, AI Explorer &amp; Blockchain Enthusiast." />
+  <meta name="theme-color" content="#08080a" />
+  <meta property="og:title" content="Ilham Dzulkhy — Portfolio" />
+  <meta property="og:description" content="Undergraduate Smart City Information System Student at Telkom University | Web Developer | AI Explorer | Blockchain Enthusiast." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ilhamdzulkhy.my.id/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/portfolio.css" />
+</head>
+<body>
 
-			/* ======================================= */
-			/* HOLOGRAM 1: QUANTUM CORE (NOMOR 2)      */
-			/* ======================================= */
-			.holo-core {
-				position: relative;
-				width: 150px;
-				height: 150px;
-				transform-style: preserve-3d;
-				animation: spin3D 12s linear infinite;
-			}
-			
-			/* Cincin Energi Pelindung */
-			.holo-ring {
-				position: absolute;
-				width: 100%;
-				height: 100%;
-				border: 2px dashed rgba(0, 240, 255, 0.6);
-				border-radius: 50%;
-				box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 0 10px rgba(0, 240, 255, 0.3);
-			}
-			.holo-ring.x { transform: rotateX(70deg) rotateY(0deg); border-style: solid; border-width: 1px;}
-			.holo-ring.y { transform: rotateX(0deg) rotateY(70deg); }
-			.holo-ring.z { transform: rotateX(45deg) rotateY(45deg); border: 2px dotted rgba(0, 240, 255, 0.8);}
+  <!-- Ambient Atmospheric Layer -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-wash"></div>
+    <div class="ambient-wash-2"></div>
+    <div class="ambient-grain"></div>
+  </div>
 
-			/* Kubus Data Melayang di Tengah */
-			.holo-cube {
-				position: absolute;
-				top: 30%; left: 30%;
-				width: 40%; height: 40%;
-				transform-style: preserve-3d;
-				animation: counterSpin 6s linear infinite;
-			}
-			.holo-cube .face {
-				position: absolute;
-				width: 100%; height: 100%;
-				background: rgba(0, 240, 255, 0.1);
-				border: 1px solid rgba(0, 240, 255, 0.9);
-				box-shadow: 0 0 20px rgba(0, 240, 255, 0.5) inset;
-				backdrop-filter: blur(2px);
-			}
-			/* Pemosisi Sisi Kubus */
-			.face.front  { transform: translateZ(30px); }
-			.face.back   { transform: rotateY(180deg) translateZ(30px); }
-			.face.right  { transform: rotateY(90deg) translateZ(30px); }
-			.face.left   { transform: rotateY(-90deg) translateZ(30px); }
-			.face.top    { transform: rotateX(90deg) translateZ(30px); }
-			.face.bottom { transform: rotateX(-90deg) translateZ(30px); }
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
-		/* ======================================= */
-			/* HOLOGRAM 3: CYBER RUNNER (ANAK LARI)    */
-			/* ======================================= */
-			
-			/* Area bermain si anak hologram */
-			.holo-run-area {
-				position: relative;
-				width: 180px;
-				height: 180px;
-				display: flex;
-				justify-content: center;
-				align-items: center;
-				border-radius: 50%;
-				/* Efek grid lantai virtual agar terasa 3D */
-				background: 
-					linear-gradient(rgba(0,240,255,0.1) 1px, transparent 1px) center,
-					linear-gradient(90deg, rgba(0,240,255,0.1) 1px, transparent 1px) center;
-				background-size: 20px 20px;
-				box-shadow: inset 0 0 40px rgba(0, 240, 255, 0.1);
-				overflow: visible; /* Biar larinya bisa tembus keluar lingkaran dikit */
-			}
-			
-			/* Wadah tubuh anak */
-		/* ======================================= */
-			/* SI ANAK LARI BEBAS (KELILING TEKS)      */
-			/* ======================================= */
-			
-			.cyber-kid {
-				position: absolute; /* Lepas dari arus normal */
-				width: 30px; 
-				height: 50px;
-				z-index: 100; /* Lari di atas teks dan gambar */
-				pointer-events: none; /* Biar nggak nutupin tombol pas dilewati */
-				
-				/* Panggil animasi rute keliling kotak selama 12 detik */
-				animation: runAround 12s linear infinite; 
-			}
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark">ID</span>
+        <span>Ilham Dzulkhy</span>
+      </a>
 
-			/* Rute Lari Mengelilingi Teks (Responsif) */
-			@keyframes runAround {
-				/* 1. Mulai dari Pojok Kiri Atas, hadap Kanan */
-				0%   { top: -20px; left: 0%; transform: scale(0.7) scaleX(1); }
-				
-				/* 2. Lari lurus ke Pojok Kanan Atas */
-				35%  { top: -20px; left: 90%; transform: scale(0.7) scaleX(1); }
-				
-				/* 3. Putar badan kilat (persiapan turun) */
-				36%  { top: -20px; left: 90%; transform: scale(0.7) scaleX(-1); }
-				
-				/* 4. Lari turun ke Pojok Kanan Bawah */
-				50%  { top: 90%; left: 90%; transform: scale(0.7) scaleX(-1); }
-				
-				/* 5. Lari ke kiri menuju Pojok Kiri Bawah (hadap kiri) */
-				85%  { top: 90%; left: 0%; transform: scale(0.7) scaleX(-1); }
-				
-				/* 6. Putar badan kilat menghadap kanan lagi */
-				86%  { top: 90%; left: 0%; transform: scale(0.7) scaleX(1); }
-				
-				/* 7. Lari naik kembali ke Pojok Kiri Atas */
-				100% { top: -20px; left: 0%; transform: scale(0.7) scaleX(1); }
-			}
-			/* =================================================== */
-			/* FIX 1: ANIMASI KUBUS (Biar nggak berhenti)          */
-			/* =================================================== */
-			@keyframes spin3D {
-				0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-				100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
-			}
-			@keyframes counterSpin {
-				0% { transform: rotateX(360deg) rotateY(0deg) rotateZ(360deg); }
-				100% { transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
-			}
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#about" data-id="Tentang" data-en="About">Tentang</a></li>
+          <li><a href="#experience" data-id="Pengalaman" data-en="Experience">Pengalaman</a></li>
+          <li><a href="#projects" data-id="Proyek" data-en="Projects">Proyek</a></li>
+          <li><a href="#credentials" data-id="Sertifikasi" data-en="Credentials">Sertifikasi</a></li>
+          <li><a href="#archive" data-id="Dokumentasi" data-en="Archive">Dokumentasi</a></li>
+          <li><a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a></li>
+        </ul>
+      </nav>
 
-			/* =================================================== */
-			/* FIX 2: ANTI-LAG UNTUK HP (Mematikan efek berat)     */
-			/* =================================================== */
-			@media screen and (max-width: 736px) {
-				.holo-cube .face {
-					backdrop-filter: none !important; /* Ini biang kerok lag di HP */
-					box-shadow: 0 0 5px rgba(0, 240, 255, 0.5) inset !important; /* Dibikin ringan */
-				}
-			}
+      <div class="nav-controls">
+        <span class="live-clock"><span class="status-dot"></span><span data-clock>WIB</span></span>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="id">ID</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-			/* =================================================== */
-			/* FIX 3: MUNCULIN BADAN ANAK LARI                     */
-			/* =================================================== */
-			/* Membentuk Kepala & Badan dengan efek Neon Glow */
-			.c-head { width: 12px; height: 12px; border-radius: 50%; background: #00f0ff; position: absolute; top: 0; left: 9px; box-shadow: 0 0 15px #00f0ff, 0 0 5px #fff; }
-			.c-body { width: 4px; height: 22px; background: #00f0ff; position: absolute; top: 12px; left: 13px; box-shadow: 0 0 10px #00f0ff; }
-			
-			/* Membentuk Tangan & Kaki */
-			.c-arm, .c-leg { width: 4px; background: #00f0ff; position: absolute; border-radius: 2px; box-shadow: 0 0 10px #00f0ff; }
-			.c-arm { height: 16px; top: 14px; left: 13px; transform-origin: top center; }
-			.c-leg { height: 20px; top: 32px; left: 13px; transform-origin: top center; }
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" aria-label="Menu seluler">
+    <div>
+      <ul class="mobile-nav-list">
+        <li><a href="#about"><span data-id="Tentang" data-en="About">Tentang</span><span class="idx">01</span></a></li>
+        <li><a href="#experience"><span data-id="Pengalaman" data-en="Experience">Pengalaman</span><span class="idx">02</span></a></li>
+        <li><a href="#projects"><span data-id="Proyek" data-en="Projects">Proyek</span><span class="idx">03</span></a></li>
+        <li><a href="#credentials"><span data-id="Prestasi &amp; Sertifikasi" data-en="Credentials">Prestasi &amp; Sertifikasi</span><span class="idx">04</span></a></li>
+        <li><a href="#archive"><span data-id="Arsip Dokumentasi" data-en="Documentation">Arsip Dokumentasi</span><span class="idx">05</span></a></li>
+        <li><a href="#contact"><span data-id="Kontak" data-en="Contact">Kontak</span><span class="idx">06</span></a></li>
+      </ul>
+      <div class="mobile-sub-links">
+        <a href="organisasi.html" data-id="Organisasi (32)" data-en="Organizations (32)">Organisasi (32)</a>
+        <a href="prestasi.html" data-id="Prestasi (13)" data-en="Achievements (13)">Prestasi (13)</a>
+        <a href="proyek.html" data-id="Proyek (17)" data-en="Projects (17)">Proyek (17)</a>
+        <a href="pengalaman.html" data-id="Pengalaman (46)" data-en="Experiences (46)">Pengalaman (46)</a>
+      </div>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-3);display:flex;justify-content:space-between;">
+      <span>PEMALANG / BANDUNG, ID</span>
+      <span data-clock>WIB</span>
+    </div>
+  </div>
 
-			/* Menganimasikan Tangan & Kaki (Ayun Bergantian) */
-			.arm-1 { animation: swingArm 0.5s infinite alternate ease-in-out; }
-			.arm-2 { animation: swingArmRev 0.5s infinite alternate ease-in-out; }
-			.leg-1 { animation: swingLegRev 0.5s infinite alternate ease-in-out; }
-			.leg-2 { animation: swingLeg 0.5s infinite alternate ease-in-out; }
+  <main id="top">
 
-			@keyframes swingArm { 0% { transform: rotate(-60deg); } 100% { transform: rotate(60deg); } }
-			@keyframes swingArmRev { 0% { transform: rotate(60deg); } 100% { transform: rotate(-60deg); } }
-			@keyframes swingLeg { 0% { transform: rotate(-45deg); } 100% { transform: rotate(50deg); } }
-			@keyframes swingLegRev { 0% { transform: rotate(50deg); } 100% { transform: rotate(-45deg); } }
-									/* =================================================== */
-			/* FIX POSISI KHUSUS HP: NO 2 KIRI, NO 3 KANAN         */
-			/* =================================================== */
-			@media screen and (max-width: 736px) {
-				/* Hologram 2 (Fokus) mepet mentok KIRI di HP */
-				#two .image.holo-container {
-					width: 100% !important;
-					justify-content: flex-start !important; 
-					transform: none !important;
-					margin: 0 0 2em 0 !important;
-				}
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker" data-reveal>
+              <span class="dot"></span>
+              <span data-id="Universitas Telkom · Smart City Information System" data-en="Telkom University · Smart City Information System">Universitas Telkom · Smart City Information System</span>
+            </div>
 
-								/* Hologram 3 (Pengalaman) mepet mentok KANAN di HP */
-				#three .image.holo-container {
-					width: 100% !important;
-					justify-content: flex-end !important; 
-					margin: 0 0 2em 0 !important; /* Samakan marginnya dengan No 2 biar rapi */
-					transform: translateX(50px) !important; /* Dosis dorongan ke KANAN */
-				}
+            <h1 class="hero-name" data-reveal data-delay="1">Ilham Dzulkhy</h1>
 
+            <p class="hero-subline" data-reveal data-delay="2" data-html
+               data-id="Merancang web, mengeksplorasi <em>AI &amp; Web3</em>, dan memimpin dengan eksekusi nyata."
+               data-en="Building web systems, exploring <em>AI &amp; Web3</em>, and leading with real execution.">
+              Merancang web, mengeksplorasi <em>AI &amp; Web3</em>, dan memimpin dengan eksekusi nyata.
+            </p>
 
+            <p class="hero-bio" data-reveal data-delay="2" data-html
+               data-id="Mahasiswa S1 Sistem Informasi Terapan Kota Cerdas di <strong>Universitas Telkom</strong> (Penerima Beasiswa Unggulan 2026), aktif sebagai <strong>Marketing Crew – Research Division</strong> dan <strong>Campus Ambassador</strong>. Menggabungkan pengembangan web, otomasi AI (MCP), riset Blockchain, serta rekam jejak kepemimpinan organisasi."
+               data-en="Undergraduate Smart City Information System student at <strong>Telkom University</strong> (2026 Excellence Scholarship Recipient), serving in the <strong>Marketing Crew – Research Division</strong> and as a <strong>Campus Ambassador</strong>. Combining web development, AI automation (MCP), Blockchain exploration, and organizational leadership.">
+              Mahasiswa S1 Sistem Informasi Terapan Kota Cerdas di <strong>Universitas Telkom</strong> (Penerima Beasiswa Unggulan 2026), aktif sebagai <strong>Marketing Crew – Research Division</strong> dan <strong>Campus Ambassador</strong>. Menggabungkan pengembangan web, otomasi AI (MCP), riset Blockchain, serta rekam jejak kepemimpinan organisasi.
+            </p>
 
+            <div class="hero-actions" data-reveal data-delay="3">
+              <a href="#archive" class="btn btn-primary magnetic">
+                <span data-id="Buka 4 Arsip Dokumentasi" data-en="Explore 4 Documentation Archives">Buka 4 Arsip Dokumentasi</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m0 0-6-6m6 6 6-6"/></svg>
+              </a>
+              <a href="#projects" class="btn btn-secondary magnetic">
+                <span data-id="Proyek Terpilih" data-en="Selected Projects">Proyek Terpilih</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ilham-dzulkhy-643691406" target="_blank" rel="noopener" class="btn btn-secondary">
+                <span>LinkedIn</span>
+                <svg class="arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
 
-		</style>
-	</head>
-	</head>
-	<body class="is-preload">
+            <div class="hero-socials" data-reveal data-delay="4">
+              <a href="mailto:dzulkhyilham@gmail.com">dzulkhyilham@gmail.com ↗</a>
+              <a href="https://github.com/IlhamDzulkhy" target="_blank" rel="noopener">github.com/IlhamDzulkhy ↗</a>
+              <a href="https://instagram.com/dzulkhy018" target="_blank" rel="noopener">@dzulkhy018 ↗</a>
+            </div>
+          </div>
 
-		<!-- Page Wrapper -->
-			<div id="page-wrapper">
+          <div class="portrait-frame" data-reveal data-delay="2">
+            <div class="portrait-img-box">
+              <img src="images/profil.jpeg" alt="Potret Ilham Dzulkhy" width="1000" height="1000" fetchpriority="high" />
+            </div>
+            <div class="portrait-meta">
+              <span><strong>PEMALANG / BANDUNG</strong> · ID</span>
+              <span>CLASS OF 2026</span>
+            </div>
+          </div>
+        </div>
 
-				<!-- Header -->
-					<header id="header" class="alt">
-						<h1><a href="index.html">Portofolio</a></h1>
-						<nav>
-							<a href="#menu">Menu</a>
-						</nav>
-					</header>
+        <div class="facts-strip" data-reveal data-delay="3">
+          <div class="fact-cell">
+            <span class="fact-num">01 / AKADEMIK</span>
+            <div class="fact-value" data-id="Beasiswa Unggulan" data-en="Excellence Scholarship">Beasiswa Unggulan</div>
+            <div class="fact-desc" data-id="S1 Sistem Informasi Terapan Kota Cerdas, Universitas Telkom (2026)." data-en="B.Sc. Smart City Information System, Telkom University (2026).">S1 Sistem Informasi Terapan Kota Cerdas, Universitas Telkom (2026).</div>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-num">02 / REKAM JEJAK</span>
+            <div class="fact-value" data-id="8 Peran &amp; Organisasi" data-en="8 Roles &amp; Leadership">8 Peran &amp; Organisasi</div>
+            <div class="fact-desc" data-id="Research Div. Telkom, Campus Ambassador, Ketua MPK &amp; Sekretaris FOMKAP." data-en="Telkom Research Div., Campus Ambassador, MPK Chair &amp; FOMKAP Secretary.">Research Div. Telkom, Campus Ambassador, Ketua MPK &amp; Sekretaris FOMKAP.</div>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-num">03 / PRESTASI</span>
+            <div class="fact-value" data-id="2× Medali Emas Nasional" data-en="2× National Gold Medals">2× Medali Emas Nasional</div>
+            <div class="fact-desc" data-id="OSSAN Informatika 2025, ISO Sosiologi 2025 &amp; Juara OSN-K Pemalang." data-en="OSSAN Informatics 2025, ISO Sociology 2025 &amp; OSN-K Regency Winner.">OSSAN Informatika 2025, ISO Sosiologi 2025 &amp; Juara OSN-K Pemalang.</div>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-num">04 / KREDENSIAL</span>
+            <div class="fact-value" data-id="6 Sertifikasi Terverifikasi" data-en="6 Verified Certifications">6 Sertifikasi Terverifikasi</div>
+            <div class="fact-desc" data-id="Blockchain, Consensus, Web 3.0, HTTP/DNS, Branding &amp; Marketing." data-en="Blockchain, Consensus, Web 3.0, HTTP/DNS, Branding &amp; Marketing.">Blockchain, Consensus, Web 3.0, HTTP/DNS, Branding &amp; Marketing.</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-				<!-- Menu -->
-				<nav id="menu">
-						<div class="inner">
-							<h2>Menu</h2>
-							<ul class="links">
-								<li><a href="index.html">Home</a></li>
-							</ul>
-							<a href="#" class="close">Close</a>
-						</div>
-					</nav>
+    <!-- Capability Ticker -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Web Development</span>
+        <span class="marquee-item">Smart City Information Systems</span>
+        <span class="marquee-item">AI &amp; MCP Automation</span>
+        <span class="marquee-item">Blockchain &amp; Web 3.0</span>
+        <span class="marquee-item">Marketing Research</span>
+        <span class="marquee-item">Organizational Leadership</span>
+        <span class="marquee-item">Cybersecurity · Hack The Box</span>
+        <span class="marquee-item">Digital Operations</span>
+        <span class="marquee-item">Web Development</span>
+        <span class="marquee-item">Smart City Information Systems</span>
+        <span class="marquee-item">AI &amp; MCP Automation</span>
+        <span class="marquee-item">Blockchain &amp; Web 3.0</span>
+        <span class="marquee-item">Marketing Research</span>
+        <span class="marquee-item">Organizational Leadership</span>
+        <span class="marquee-item">Cybersecurity · Hack The Box</span>
+        <span class="marquee-item">Digital Operations</span>
+      </div>
+    </div>
 
-				<!-- Banner -->
-	<section id="banner">
-		<div class="inner" style="text-align: center;">
-			<div class="logo"><img src="images/profil.jpeg" alt="Foto Profil Zulhi" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; box-shadow: 0px 0px 25px rgba(0, 240, 255, 0.6);" /></div>
-			<h2 style="text-transform: none;">ILHAM DZULKHY</h2>
-			<p style="text-transform: none; letter-spacing: 0.05em; text-align: center; margin: 0 auto;">Undergraduate Smart City Information System Student at Telkom University</p>
-		</div>
-	</section>
-				<!-- Wrapper -->
-					<section id="wrapper">
+    <!-- 01 / ABOUT, EDUCATION & FOCUS -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">01</span><span>/</span><span data-id="Tentang &amp; Pendidikan" data-en="About &amp; Education">Tentang &amp; Pendidikan</span></div>
+            <h2 class="section-title" data-html
+                data-id="Berangkat dari rasa ingin tahu, <span class='serif-accent'>diuji lewat eksekusi.</span>"
+                data-en="Driven by curiosity, <span class='serif-accent'>proven through execution.</span>">
+              Berangkat dari rasa ingin tahu, <span class="serif-accent">diuji lewat eksekusi.</span>
+            </h2>
+          </div>
+        </div>
 
-					<!-- One -->
-<section id="one" class="wrapper spotlight style1">
-	<div class="inner">
-		<a href="#" class="image"><img src="images/foto-about.jpeg" alt="Profile About" /></a>
-		<div class="content">
-			<h2 class="major">TENTANG (<i>ABOUT</i>)</h2>
+        <div class="about-layout">
+          <div class="about-copy" data-reveal>
+            <p data-html
+               data-id="Saya <strong>Ilham Dzulkhy</strong>, mahasiswa S1 <strong>Sistem Informasi Terapan Kota Cerdas</strong> di Universitas Telkom yang berasal dari Pemalang, Jawa Tengah. Ketertarikan utama saya berada di persimpangan <strong>Web Development</strong>, otomasi <strong>Kecerdasan Buatan (AI)</strong>, teknologi <strong>Blockchain</strong>, dan solusi digital untuk ekosistem <em>Smart City</em>."
+               data-en="I'm <strong>Ilham Dzulkhy</strong>, an undergraduate <strong>Smart City Information System</strong> student at Telkom University originally from Pemalang, Central Java. My work sits at the intersection of <strong>Web Development</strong>, <strong>AI automation</strong>, <strong>Blockchain</strong>, and practical digital solutions for <em>Smart City</em> ecosystems.">
+              Saya <strong>Ilham Dzulkhy</strong>, mahasiswa S1 <strong>Sistem Informasi Terapan Kota Cerdas</strong> di Universitas Telkom yang berasal dari Pemalang, Jawa Tengah. Ketertarikan utama saya berada di persimpangan <strong>Web Development</strong>, otomasi <strong>Kecerdasan Buatan (AI)</strong>, teknologi <strong>Blockchain</strong>, dan solusi digital untuk ekosistem <em>Smart City</em>.
+            </p>
+            <p data-html
+               data-id="Di luar layar kode, perjalanan saya ditempa melalui kepemimpinan organisasi—mulai dari menjabat <strong>Ketua MPK SMAN 1 Randudongkal</strong>, <strong>Sekretaris FOMKAP Kabupaten Pemalang</strong>, hingga kini bergabung di <strong>Marketing Crew (Research Division)</strong> dan <strong>Campus Ambassador Universitas Telkom</strong>. Pengalaman lapangan di bisnis digital, showroom operasional, hingga kompetisi sains nasional mengajarkan saya cara menyelesaikan masalah secara terstruktur dan berdampak."
+               data-en="Beyond code, my perspective was shaped through hands-on leadership—from serving as <strong>Chairperson of MPK SMAN 1 Randudongkal</strong> and <strong>Secretary of FOMKAP Pemalang Regency</strong> to joining <strong>Telkom University's Marketing Crew (Research Division)</strong> and <strong>Campus Ambassador</strong> program. Real-world operations in digital ventures, retail showroom work, and national science olympiads trained me to ship structured, high-impact work.">
+              Di luar layar kode, perjalanan saya ditempa melalui kepemimpinan organisasi—mulai dari menjabat <strong>Ketua MPK SMAN 1 Randudongkal</strong>, <strong>Sekretaris FOMKAP Kabupaten Pemalang</strong>, hingga kini bergabung di <strong>Marketing Crew (Research Division)</strong> dan <strong>Campus Ambassador Universitas Telkom</strong>. Pengalaman lapangan di bisnis digital, showroom operasional, hingga kompetisi sains nasional mengajarkan saya cara menyelesaikan masalah secara terstruktur dan berdampak.
+            </p>
 
-			<!-- Deskripsi Bahasa Indonesia -->
-			<p style="text-align: justify;">
-			    Mahasiswa S1 Sistem informasi terapan kota cerdas di Telkom University. Memiliki minat tinggi terhadap Web Development, teknologi Blockchain, dan eksplorasi Kecerdasan Buatan (AI). Memiliki latar belakang dalam organisasi, kepemimpinan, komunikasi, kompetisi, dan riset IT yang membentuk keahlian dalam kepemimpinan, manajemen operasional, dan kemampuan teknis di bidang IT. Sangat tertarik pada pengembangan solusi digital untuk Smart City dan terus mendalami ekosistem teknologi terbaru untuk membangun karier yang berdampak di industri IT.
-			</p>
+            <div class="edu-block">
+              <div class="edu-label" data-id="Pendidikan" data-en="Education">Pendidikan</div>
+              <div class="edu-item">
+                <div class="edu-date">2026 – Kini</div>
+                <div>
+                  <div class="edu-school">Universitas Telkom</div>
+                  <div class="edu-degree" data-id="S1 Sistem Informasi Terapan Kota Cerdas (Smart City Information System)" data-en="Bachelor of Information System, Smart City Information System">S1 Sistem Informasi Terapan Kota Cerdas (Smart City Information System)</div>
+                  <div class="edu-meta" data-id="Fakultas Ilmu Terapan · Penerima Beasiswa Unggulan Jalur Beasiswa 2026/2027 · Fokus: Pengembangan Web &amp; Komunikasi" data-en="School of Applied Science · 2026/2027 Excellence Scholarship Recipient · Focus: Web Development &amp; Communication">Fakultas Ilmu Terapan · Penerima Beasiswa Unggulan Jalur Beasiswa 2026/2027 · Fokus: Pengembangan Web &amp; Komunikasi</div>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-date">2023 – 2026</div>
+                <div>
+                  <div class="edu-school">SMAN 1 Randudongkal</div>
+                  <div class="edu-degree" data-id="Sekolah Menengah Atas · Pemalang, Jawa Tengah" data-en="Senior High School · Pemalang, Central Java">Sekolah Menengah Atas · Pemalang, Jawa Tengah</div>
+                  <div class="edu-meta" data-id="Ketua MPK 2024/2025 · Paskibra HUT RI ke-79 · Pramuka · PKS · Gelar Kreativitas Siswa 2025 · Pengembang E-PRESMA" data-en="MPK Chairperson 2024/2025 · 79th Independence Day Paskibra · Scouting · School Security Patrol · Creator of E-PRESMA">Ketua MPK 2024/2025 · Paskibra HUT RI ke-79 · Pramuka · PKS · Gelar Kreativitas Siswa 2025 · Pengembang E-PRESMA</div>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div class="edu-date" data-id="Bahasa" data-en="Languages">Bahasa</div>
+                <div>
+                  <div class="edu-school" data-id="Bahasa Indonesia &amp; Bahasa Inggris" data-en="Indonesian &amp; English">Bahasa Indonesia &amp; Bahasa Inggris</div>
+                  <div class="edu-meta" data-id="Bahasa Indonesia (Profesional penuh) · Bahasa Inggris (Fungsional / Working proficiency)" data-en="Indonesian (Full professional proficiency) · English (Limited working proficiency)">Bahasa Indonesia (Profesional penuh) · Bahasa Inggris (Fungsional / Working proficiency)</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-			<!-- Deskripsi Bahasa Inggris -->
-			<p style="text-align: justify; font-style: italic; opacity: 0.8;">
-			    "A student of the Undergraduate Smart City Information System program at Telkom University. Highly interested in Web Development, Blockchain technology, and Artificial Intelligence (AI) exploration. Possessing a background in organization, leadership, communication, competitions, and IT research, which has shaped my expertise in leadership, operational management, and technical capabilities in the IT field. Deeply interested in developing digital solutions for Smart Cities and continuously exploring the latest technology ecosystems to build an impactful career in the IT industry."
-			</p>
-			
-			<a href="#two" class="special">Lanjut (<i>Next</i>)</a>
-		</div>
-	</div>
-</section>
+          <div class="about-side" data-reveal data-delay="1">
+            <div class="about-photo-card">
+              <img src="organisasi/IMG-20240217-WA0024.jpg" alt="Ilham Dzulkhy memimpin Sidang Pleno sebagai Presidium 1" width="820" height="461" loading="lazy" />
+              <div class="portrait-meta">
+                <span data-id="Presidium 1 — Sidang Pleno" data-en="Presidium 1 — Plenary Session">Presidium 1 — Sidang Pleno</span>
+                <span>MPK SMANRA</span>
+              </div>
+            </div>
 
-<!-- Two -->
-<section id="two" class="wrapper alt spotlight style2">
-	<div class="inner">
-		<!-- Hologram 1: Quantum Core 3D -->
-		<div class="image holo-container">
-			<div class="holo-core">
-				<div class="holo-ring x"></div>
-				<div class="holo-ring y"></div>
-				<div class="holo-ring z"></div>
-				<div class="holo-cube">
-					<div class="face front"></div><div class="face back"></div>
-					<div class="face right"></div><div class="face left"></div>
-					<div class="face top"></div><div class="face bottom"></div>
-				</div>
-			</div>
-		</div>
-		<div class="content">
-			<h2 class="major">Fokus saat ini (<i>CURRENT FOCUS</i>)</h2>
-			
-			<!-- Bagian Tags / Jabatan -->
-			<p style="text-align: center; font-weight: bold; color: #00f0ff; letter-spacing: 1px; margin-bottom: 1.5em;">
-			    | Student Ambassador | Web Developer | Blockchain Apprentice | AI Explorer |
-			</p>
+            <div class="glow-card" style="padding:22px 24px;">
+              <span class="pillar-idx" data-id="FOKUS SAAT INI" data-en="CURRENT FOCUS">FOKUS SAAT INI</span>
+              <p style="font-size:0.9rem;color:var(--ink-2);line-height:1.72;"
+                 data-id="Membangun proyek web untuk kebutuhan kampus &amp; Smart City, bereksperimen dengan integrasi AI-to-Tool (Model Context Protocol / MCP), memperdalam Web 3.0 &amp; konsensus Blockchain, serta berlatih keamanan siber secara praktik di Hack The Box."
+                 data-en="Building web platforms for campus &amp; Smart City initiatives, experimenting with AI-to-Tool automation (Model Context Protocol / MCP), studying Web 3.0 &amp; Blockchain consensus, and practicing hands-on cybersecurity on Hack The Box.">
+                Membangun proyek web untuk kebutuhan kampus &amp; Smart City, bereksperimen dengan integrasi AI-to-Tool (Model Context Protocol / MCP), memperdalam Web 3.0 &amp; konsensus Blockchain, serta berlatih keamanan siber secara praktik di Hack The Box.
+              </p>
+            </div>
+          </div>
+        </div>
 
-			<!-- Deskripsi Bahasa Indonesia -->
-			<p style="text-align: justify;">
-			    Berbekal minat yang tinggi pada teknologi desentralisasi dan otomasi, saya aktif membangun fondasi ekosistem masa depan. Rutinitas saya mencakup pengembangan web, mempelajari Blockchain, serta eksplorasi terus-menerus terhadap potensi implementasi Kecerdasan Buatan (AI).
-			</p>
+        <div class="pillars-grid">
+          <article class="glow-card pillar-card" data-reveal>
+            <span class="pillar-idx">01 / WEB &amp; SMART CITY</span>
+            <h3 data-id="Pengembangan Web &amp; Aplikasi" data-en="Web &amp; Application Engineering">Pengembangan Web &amp; Aplikasi</h3>
+            <p data-id="Merancang antarmuka modern yang cepat dan fungsional—mulai dari website SMB Telkom University, purwarupa Smart City PemalangKu, hingga aplikasi presensi GPS E-PRESMA." data-en="Crafting clean, functional interfaces—from Telkom University's SMB website and PemalangKu Smart City prototype to the GPS-validated E-PRESMA attendance app.">Merancang antarmuka modern yang cepat dan fungsional—mulai dari website SMB Telkom University, purwarupa Smart City PemalangKu, hingga aplikasi presensi GPS E-PRESMA.</p>
+          </article>
+          <article class="glow-card pillar-card" data-reveal data-delay="1">
+            <span class="pillar-idx">02 / ARTIFICIAL INTELLIGENCE</span>
+            <h3 data-id="Eksplorasi AI &amp; Otomasi MCP" data-en="AI Exploration &amp; MCP Automation">Eksplorasi AI &amp; Otomasi MCP</h3>
+            <p data-id="Membangun MCP Server berbasis Python yang menghubungkan Claude AI ke Cisco Packet Tracer untuk otomasi topologi jaringan, serta pengembangan asisten digital SMANRA AI." data-en="Built a Python MCP server connecting Claude AI directly to Cisco Packet Tracer for automated network topology configuration, alongside the SMANRA AI digital assistant.">Membangun MCP Server berbasis Python yang menghubungkan Claude AI ke Cisco Packet Tracer untuk otomasi topologi jaringan, serta pengembangan asisten digital SMANRA AI.</p>
+          </article>
+          <article class="glow-card pillar-card" data-reveal data-delay="2">
+            <span class="pillar-idx">03 / BLOCKCHAIN &amp; SECURITY</span>
+            <h3 data-id="Web 3.0, Solana &amp; Keamanan Siber" data-en="Web 3.0, Solana &amp; Cybersecurity">Web 3.0, Solana &amp; Keamanan Siber</h3>
+            <p data-id="Mempelajari mekanisme konsensus, arsitektur Web 3.0, eksperimen aset kripto transparan di Solana ($HELPME), serta latihan lab Linux &amp; keamanan jaringan di Hack The Box." data-en="Studying consensus mechanisms, Web 3.0 fundamentals, transparent crypto experiments on Solana ($HELPME), and hands-on Linux security labs on Hack The Box.">Mempelajari mekanisme konsensus, arsitektur Web 3.0, eksperimen aset kripto transparan di Solana ($HELPME), serta latihan lab Linux &amp; keamanan jaringan di Hack The Box.</p>
+          </article>
+          <article class="glow-card pillar-card" data-reveal data-delay="3">
+            <span class="pillar-idx">04 / LEADERSHIP &amp; GROWTH</span>
+            <h3 data-id="Kepemimpinan, Riset &amp; Bisnis Digital" data-en="Leadership, Research &amp; Digital Ventures">Kepemimpinan, Riset &amp; Bisnis Digital</h3>
+            <p data-id="Teruji memimpin legislatif siswa tingkat sekolah &amp; kabupaten, menjalankan riset digital marketing di kampus, serta mengelola operasional produk digital &amp; e-commerce secara mandiri." data-en="Proven leadership across school and regency student councils, digital marketing research on campus, and hands-on digital product &amp; e-commerce operations.">Teruji memimpin legislatif siswa tingkat sekolah &amp; kabupaten, menjalankan riset digital marketing di kampus, serta mengelola operasional produk digital &amp; e-commerce secara mandiri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-			<!-- Deskripsi Bahasa Inggris -->
-			<p style="text-align: justify; font-style: italic; opacity: 0.8;">
-			    "Driven by a strong passion for decentralized technologies and automation, I actively build the foundations of future ecosystems. My routine encompasses web development, learn Blockchain, and the continuous exploration of Artificial Intelligence (AI) implementations."
-			</p>
-			<a href="#three" class="special">Lanjut (<i>Next</i>)</a>
-		</div>
-	</div>
-</section>
+    <!-- 02 / EXPERIENCE (ALL 8 LINKEDIN ROLES) -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">02</span><span>/</span><span data-id="Riwayat Pengalaman — LinkedIn" data-en="Experience History — LinkedIn">Riwayat Pengalaman — LinkedIn</span></div>
+            <h2 class="section-title" data-html
+                data-id="Peran aktif di kampus, <span class='serif-accent'>organisasi &amp; lapangan.</span>"
+                data-en="Active roles across campus, <span class='serif-accent'>organizations &amp; operations.</span>">
+              Peran aktif di kampus, <span class="serif-accent">organisasi &amp; lapangan.</span>
+            </h2>
+          </div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="organisasi.html" class="btn-link"><span data-id="Galeri Organisasi" data-en="Organizations Gallery">Galeri Organisasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            <a href="pengalaman.html" class="btn-link"><span data-id="Galeri Pengalaman" data-en="Experiences Gallery">Galeri Pengalaman</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
 
-<!-- Three -->
-<section id="three" class="wrapper spotlight style3">
-	<!-- Tambahkan position: relative di sini agar anak lari tau batas halamannya -->
-	<div class="inner" style="position: relative;">
-		
-		<!-- Wadah Hologram (Kandang Kosong) -->
-		<div class="image holo-container">
-			<div class="holo-run-area">
-			</div>
-		</div>
-		<div class="content">
-			<h2 class="major">PENGALAMAN & PROYEK (<i>EXPERIENCE & PROJECTS</i>)</h2>
-			
-			<!-- Deskripsi Bahasa Indonesia -->
-			<p style="text-align: justify; margin-bottom: 0.5em;">Pengalaman dan proyek yang sedang berjalan meliputi:</p>
-			<ul style="text-align: justify; margin-bottom: 1.5em; padding-left: 1.5em; list-style-type: disc;">
-				<li><strong>Kepemimpinan & Manajemen:</strong> Mengikuti berbagai organisasi sekolah dan masyarakat, serta menjadi ketua pelaksana berbagai acara hingga tingkat kabupaten.</li>
-				<li><strong>Prestasi & Pengalaman Bisnis:</strong> Memenangkan beberapa kompetisi sains di tingkat nasional, penerima beasiswa Telkom University, pembuatan aplikasi presensi digital, pengelolaan operasional bisnis digital seperti penjualan akun game, kebutuhan jasa media sosial, dan <i>content creation (faceless)</i>.</li>
-				<li><strong>Proyek Teknis Saat Ini:</strong> Pengembangan <i>web</i> pribadi dan pendalaman keahlian <i>Web Development</i>, Eksplorasi <i>AI</i>, penciptaan aset kripto di jaringan Solana, dan pelatihan keamanan siber di <a href="https://www.hackthebox.com/" target="_blank"><strong>Hack The Box</strong></a>.</li>
-			</ul>
+        <div class="filter-bar" data-exp-filter data-reveal>
+          <button class="filter-pill active" data-cat="all"><span data-id="Semua" data-en="All">Semua</span><span class="count">8</span></button>
+          <button class="filter-pill" data-cat="campus"><span data-id="Kampus &amp; Digital" data-en="Campus &amp; Digital">Kampus &amp; Digital</span><span class="count">2</span></button>
+          <button class="filter-pill" data-cat="org"><span data-id="Kepemimpinan &amp; Organisasi" data-en="Leadership &amp; Org">Kepemimpinan &amp; Organisasi</span><span class="count">4</span></button>
+          <button class="filter-pill" data-cat="ops"><span data-id="Kerja &amp; Operasional" data-en="Work &amp; Operations">Kerja &amp; Operasional</span><span class="count">2</span></button>
+        </div>
 
-			<!-- Deskripsi Bahasa Inggris -->
-			<p style="text-align: justify; font-style: italic; opacity: 0.8; margin-bottom: 0.5em;">"Experience and ongoing projects include:</p>
-			<ul style="text-align: justify; font-style: italic; opacity: 0.8; padding-left: 1.5em; list-style-type: disc;">
-				<li><strong>Leadership & Management:</strong> Participating in various school and community organizations, as well as chairing multiple events up to the regency level.</li>
-				<li><strong>Achievements & Business Experience:</strong> Won several science competitions at the national level, Telkom University scholarship recipient, production digital attendance application, managing digital business operations such as selling game accounts, social media services, and faceless content creation.</li>
-				<li><strong>Current Technical Projects:</strong> Developing a personal web portfolio and advancing Web Development skills, AI Exploration, creating crypto assets on the Solana network, and undertaking cybersecurity training on <a href="https://www.hackthebox.com/" target="_blank"><strong>Hack The Box</strong></a>."</li>
-			</ul>
+        <div class="exp-list" data-reveal>
+          <article class="exp-row" data-cat="campus">
+            <div><div class="exp-period">Nov 2026 – Kini</div><span class="exp-badge" data-id="Aktif · Kontrak" data-en="Active · Contract">Aktif · Kontrak</span><div class="exp-loc">Bandung · Hybrid</div></div>
+            <div><h3 class="exp-role">Marketing Crew – Research Division</h3><div class="exp-org">Marketing Crew Telkom University</div><ul class="exp-points"><li data-id="Menjadi bagian dari divisi riset dalam tim digital marketing Universitas Telkom." data-en="Part of the research division within Telkom University's digital marketing team.">Menjadi bagian dari divisi riset dalam tim digital marketing Universitas Telkom.</li><li data-id="Membangun website untuk SMB (Seleksi Mahasiswa Baru) Telkom University sebagai luaran riset tim." data-en="Built a website for SMB (Seleksi Mahasiswa Baru) Telkom University as part of the team's research output.">Membangun website untuk SMB (Seleksi Mahasiswa Baru) Telkom University sebagai luaran riset tim.</li></ul></div>
+            <div class="exp-tags"><span class="tag tag-accent">Web Development</span><span class="tag">Marketing Research</span></div>
+          </article>
+          <article class="exp-row" data-cat="campus">
+            <div><div class="exp-period">Mei 2026 – Kini</div><span class="exp-badge" data-id="Aktif · Kontrak" data-en="Active · Contract">Aktif · Kontrak</span><div class="exp-loc">Bandung · Remote</div></div>
+            <div><h3 class="exp-role">Campus Ambassador</h3><div class="exp-org">Universitas Telkom</div><ul class="exp-points"><li data-id="Merepresentasikan Universitas Telkom kepada calon mahasiswa baru dan pelajar SMA/SMK." data-en="Represent Telkom University to prospective students.">Merepresentasikan Universitas Telkom kepada calon mahasiswa baru dan pelajar SMA/SMK.</li><li data-id="Memproduksi konten promosi dan melakukan outreach untuk memperkenalkan keunggulan akademik &amp; ekosistem teknologi kampus." data-en="Create content and conduct outreach showcasing Telkom University's academic and tech-focused strengths.">Memproduksi konten promosi dan melakukan outreach untuk memperkenalkan keunggulan akademik &amp; ekosistem teknologi kampus.</li></ul></div>
+            <div class="exp-tags"><span class="tag tag-accent">Social Media Marketing</span><span class="tag">Komunikasi</span></div>
+          </article>
+          <article class="exp-row" data-cat="ops">
+            <div><div class="exp-period">Mei 2026 – Des 2026</div><div class="exp-loc">Pemalang · On-site · Lepas</div></div>
+            <div><h3 class="exp-role">ShopeeFood Driver Partner</h3><div class="exp-org">Shopee</div><ul class="exp-points"><li data-id="Menjalankan pengantaran pesanan secara profesional sebagai mitra pengemudi ShopeeFood." data-en="Delivered food orders professionally as a ShopeeFood partner driver.">Menjalankan pengantaran pesanan secara profesional sebagai mitra pengemudi ShopeeFood.</li><li data-id="Mengelola waktu dan optimasi rute lapangan demi ketepatan pengantaran dan kepuasan pelanggan." data-en="Managed time and route planning to ensure punctual deliveries and customer satisfaction.">Mengelola waktu dan optimasi rute lapangan demi ketepatan pengantaran dan kepuasan pelanggan.</li></ul></div>
+            <div class="exp-tags"><span class="tag">Customer Service</span><span class="tag">Food Delivery</span><span class="tag">Commercial Driving</span></div>
+          </article>
+          <article class="exp-row" data-cat="ops">
+            <div><div class="exp-period">Des 2023 – Jun 2026</div><div class="exp-loc">Pemalang · Paruh Waktu</div></div>
+            <div><h3 class="exp-role">Store Crew</h3><div class="exp-org">Ilham Motor</div><ul class="exp-points"><li data-id="Menangani operasional harian showroom sepeda motor secara konsisten selama lebih dari 2,5 tahun." data-en="Handled daily operations at a motorcycle showroom consistently for over 2.5 years.">Menangani operasional harian showroom sepeda motor secara konsisten selama lebih dari 2,5 tahun.</li><li data-id="Melayani pelanggan secara langsung dan memastikan aktivitas operasional showroom berjalan tertib." data-en="Assisted customers directly and helped keep showroom operations running smoothly.">Melayani pelanggan secara langsung dan memastikan aktivitas operasional showroom berjalan tertib.</li></ul></div>
+            <div class="exp-tags"><span class="tag">Customer Service</span><span class="tag">Store Operations</span></div>
+          </article>
+          <article class="exp-row" data-cat="org">
+            <div><div class="exp-period">Jan 2025 – Jan 2026</div><div class="exp-loc">Pemalang · Kontrak</div></div>
+            <div><h3 class="exp-role">Evaluator</h3><div class="exp-org">Pramuka SMAN 1 Randudongkal</div><ul class="exp-points"><li data-id="Mengevaluasi kinerja dan pelaksanaan program kerja organisasi secara berkala." data-en="Evaluated the performance and execution of organizational programs.">Mengevaluasi kinerja dan pelaksanaan program kerja organisasi secara berkala.</li><li data-id="Memberikan umpan balik strategis untuk meningkatkan kualitas tata kelola dan kegiatan ambalan." data-en="Provided structured feedback to improve how the group operated.">Memberikan umpan balik strategis untuk meningkatkan kualitas tata kelola dan kegiatan ambalan.</li></ul></div>
+            <div class="exp-tags"><span class="tag">Manajemen Operasional</span><span class="tag">Pemecahan Masalah</span><span class="tag">Komunikasi</span></div>
+          </article>
+          <article class="exp-row" data-cat="org">
+            <div><div class="exp-period">Nov 2024 – Nov 2025</div><div class="exp-loc">Pemalang · Kontrak</div></div>
+            <div><h3 class="exp-role">Planner</h3><div class="exp-org">Patroli Keamanan Sekolah (PKS)</div><ul class="exp-points"><li data-id="Merancang jadwal serta alur operasional kegiatan patroli keamanan di lingkungan sekolah." data-en="Planned and designed activity schedules for school security patrols.">Merancang jadwal serta alur operasional kegiatan patroli keamanan di lingkungan sekolah.</li><li data-id="Menyusun struktur pelaksanaan tiap agenda agar ketertiban berjalan efektif." data-en="Organized the execution structure of each patrol activity.">Menyusun struktur pelaksanaan tiap agenda agar ketertiban berjalan efektif.</li></ul></div>
+            <div class="exp-tags"><span class="tag">Pemecahan Masalah</span><span class="tag">Komunikasi</span></div>
+          </article>
+          <article class="exp-row" data-cat="org">
+            <div><div class="exp-period">Nov 2024 – Okt 2025</div><div class="exp-loc">Pemalang · On-site</div></div>
+            <div><h3 class="exp-role" data-id="Ketua MPK (Chairperson)" data-en="Chairperson (MPK)">Ketua MPK (Chairperson)</h3><div class="exp-org">Majelis Permusyawaratan Kelas SMAN 1 Randudongkal</div><ul class="exp-points"><li data-id="Memimpin badan legislatif siswa yang mengawasi kinerja OSIS dan seluruh ekstrakurikuler sekolah." data-en="Led the student legislative body overseeing OSIS and extracurricular organizations.">Memimpin badan legislatif siswa yang mengawasi kinerja OSIS dan seluruh ekstrakurikuler sekolah.</li><li data-id="Menjadi jembatan aspirasi siswa dengan pihak sekolah serta memimpin koordinasi lintas organisasi selama satu periode." data-en="Served as the bridge between student voices and school leadership while coordinating across student groups for one full term.">Menjadi jembatan aspirasi siswa dengan pihak sekolah serta memimpin koordinasi lintas organisasi selama satu periode.</li></ul></div>
+            <div class="exp-tags"><span class="tag tag-accent">Kepemimpinan Organisasi</span><span class="tag">Manajemen Waktu</span><span class="tag">Komunikasi</span></div>
+          </article>
+          <article class="exp-row" data-cat="org">
+            <div><div class="exp-period">Jul 2024 – Jul 2025</div><div class="exp-loc">Pemalang · Tingkat Kabupaten</div></div>
+            <div><h3 class="exp-role" data-id="Sekretaris (Secretary)" data-en="Secretary">Sekretaris (Secretary)</h3><div class="exp-org">Forum MPK Kabupaten Pemalang (FOMKAP)</div><ul class="exp-points"><li data-id="Mengelola administrasi dan dokumentasi resmi forum legislatif pelajar tingkat Kabupaten Pemalang." data-en="Handled official documentation and administration for the regency-level student forum.">Mengelola administrasi dan dokumentasi resmi forum legislatif pelajar tingkat Kabupaten Pemalang.</li><li data-id="Mengoordinasikan komunikasi antar-pengurus MPK dari berbagai sekolah se-Kabupaten Pemalang." data-en="Coordinated communication between MPK chapters across Pemalang Regency.">Mengoordinasikan komunikasi antar-pengurus MPK dari berbagai sekolah se-Kabupaten Pemalang.</li></ul></div>
+            <div class="exp-tags"><span class="tag">Administrasi</span><span class="tag">Microsoft Word</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-			<a href="#four" class="special">Lanjut (<i>Next</i>)</a>
-		</div>
-	<!-- SI ANAK LARI KITA TARUH DI SINI (Biar bisa keliling seluruh area) -->
-		<div class="cyber-kid">
-			<div class="c-head"></div>
-			<div class="c-body"></div>
-			<div class="c-arm arm-1"></div>
-			<div class="c-arm arm-2"></div>
-			<div class="c-leg leg-1"></div>
-			<div class="c-leg leg-2"></div>
-		</div>
+    <!-- 03 / SELECTED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">03</span><span>/</span><span data-id="Proyek Terpilih" data-en="Selected Projects">Proyek Terpilih</span></div>
+            <h2 class="section-title" data-html
+                data-id="Karya teknis dari AI, <span class='serif-accent'>aplikasi hingga web.</span>"
+                data-en="Technical builds across AI, <span class='serif-accent'>apps &amp; web.</span>">
+              Karya teknis dari AI, <span class="serif-accent">aplikasi hingga web.</span>
+            </h2>
+          </div>
+          <a href="proyek.html" class="btn-link"><span data-id="Semua Proyek &amp; 17 Dokumentasi" data-en="All Projects &amp; 17 Screenshots">Semua Proyek &amp; 17 Dokumentasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
 
-	</div>
-</section>
+        <div class="projects-grid">
+          <article class="glow-card project-card span-2" data-reveal>
+            <div class="project-media">
+              <div class="mcp-visual" aria-label="Arsitektur Cisco Packet Tracer MCP Connector">
+                <div class="mcp-top"><span>MCP_SERVER · PYTHON 3</span><span style="color:var(--accent-soft);">AI → NETWORK LAB</span></div>
+                <div class="mcp-nodes">
+                  <div class="mcp-box"><small>LLM Client</small><strong>Claude AI</strong></div>
+                  <div class="mcp-wire"></div>
+                  <div class="mcp-box mid"><small>Protocol Bridge</small><strong>MCP Server</strong></div>
+                  <div class="mcp-wire"></div>
+                  <div class="mcp-box"><small>Simulator</small><strong>Packet Tracer</strong></div>
+                </div>
+                <div class="mcp-term">
+                  <div><span class="cmd">$</span> mcp.dispatch("build_topology", routers=2, switches=2)</div>
+                  <div class="ok">→ Configuring GigabitEthernet0/0 · OSPF area 0 · CLI synced</div>
+                  <div style="color:var(--ink-3);">Status: Automated lab orchestration active</div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="p-num">PROJECT 01 · LINKEDIN FEATURED</span><span>Nov 2026 – Des 2026</span></div>
+              <h3>Cisco Packet Tracer MCP Connector</h3>
+              <p data-id="Mengembangkan MCP (Model Context Protocol) server berbasis Python yang menghubungkan Claude AI secara langsung ke Cisco Packet Tracer. AI dapat membangun topologi jaringan, mengonfigurasi perangkat, dan mengeksekusi perintah CLI secara otomatis untuk eksperimen otomasi praktikum jaringan."
+                 data-en="Developed a Python-based Model Context Protocol (MCP) server connecting Claude AI directly to Cisco Packet Tracer, enabling AI to build network topologies, configure devices, and run CLI commands directly inside Packet Tracer for automated network lab workflows.">
+                Mengembangkan MCP (Model Context Protocol) server berbasis Python yang menghubungkan Claude AI secara langsung ke Cisco Packet Tracer. AI dapat membangun topologi jaringan, mengonfigurasi perangkat, dan mengeksekusi perintah CLI secara otomatis untuk eksperimen otomasi praktikum jaringan.
+              </p>
+              <div class="project-foot">
+                <div class="project-tags"><span class="tag tag-accent">Python</span><span class="tag">MCP Server</span><span class="tag">Claude AI</span><span class="tag">Cisco Packet Tracer</span></div>
+                <div class="project-links"><a href="proyek.html" class="btn-link"><span data-id="Detail" data-en="Details">Detail</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+              </div>
+            </div>
+          </article>
 
-					<section id="four" class="wrapper alt style1">
-	<div class="inner">
-		<h2 class="major">Ringkasan Profil <span style="font-size: 0.6em; font-weight: normal; text-transform: none; color: #ccc;">(Profile Summary)</span></h2>
-		<p>Ringkasan mengenai organisasi, prestasi, proyek, dan pengalaman saya.<br>
-		<i style="color: #bbb;">A summary of my organizations, achievements, projects, and experiences.</i></p>
+          <article class="glow-card project-card" data-reveal>
+            <div class="project-media">
+              <div class="phone-triptych">
+                <div class="phone-shot"><img src="pengalaman/IMG-20250504-WA0033.jpg" alt="Login E-PRESMA" loading="lazy" /></div>
+                <div class="phone-shot center"><img src="pengalaman/Screenshot_2025-05-04-18-28-58-515_edu.mit.appinventor.aicompanion3.jpg" alt="Dashboard E-PRESMA" loading="lazy" /></div>
+                <div class="phone-shot"><img src="pengalaman/IMG-20250505-WA0002.jpg" alt="Peta GPS E-PRESMA" loading="lazy" /></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="p-num">PROJECT 02 · SMAN 1 RANDUDONGKAL</span><span>Mei 2025 – Kini</span></div>
+              <h3>E-PRESMA &amp; SMANRA AI</h3>
+              <p data-id="Aplikasi presensi digital siswa berbasis mobile dengan validasi lokasi GPS, input data siswa, manajemen rekap digital, SMANRA Browser, dan chatbot terintegrasi SMANRA AI. Password demo: smanra123."
+                 data-en="Mobile digital student attendance app featuring GPS location validation, student data input, digital attendance management, SMANRA Browser, and the integrated SMANRA AI assistant. Demo password: smanra123.">
+                Aplikasi presensi digital siswa berbasis mobile dengan validasi lokasi GPS, input data siswa, manajemen rekap digital, SMANRA Browser, dan chatbot terintegrasi SMANRA AI. Password demo: <code>smanra123</code>.
+              </p>
+              <div class="project-foot">
+                <div class="project-tags"><span class="tag tag-accent">Mobile App</span><span class="tag">GPS Validation</span><span class="tag">SMANRA AI</span></div>
+                <div class="project-links"><a href="https://drive.google.com/drive/folders/1rJjC8c-zEqfJRVJd9lF4WnMiGCMZ1G3l?usp=drive_link" target="_blank" rel="noopener" class="btn-link"><span>APK / Drive</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+              </div>
+            </div>
+          </article>
 
-	<section class="features">
-			
-    <article>
-        <a href="#!" class="image"><img src="images/pic04.jpg" alt="Organisasi" /></a>
-        <h3 class="major">Organisasi <br><span style="font-size: 0.7em; font-weight: normal; text-transform: none;">(Organizations)</span></h3>
-        <p style="text-align: justify;">Organisasi dan kepanitiaan yang diikuti.<br>
-        <i style="color: #bbb;">Organizations and committees participated in.</i></p>
-        <a href="#!" class="special">Segera Hadir (Coming Soon)</a>
-    </article>
-    
-    <article>
-        <a href="#!" class="image"><img src="images/pic05.jpg" alt="Prestasi" /></a>
-        <h3 class="major">Prestasi <br><span style="font-size: 0.7em; font-weight: normal; text-transform: none;">(Achievements)</span></h3>
-        <p style="text-align: justify;">Pencapaian dan sertifikasi yang pernah diraih.<br>
-        <i style="color: #bbb;">Achievements and certifications obtained.</i></p>
-        <a href="#!" class="special">Segera Hadir (Coming Soon)</a>
-    </article>
-    
-    <article>
-        <a href="#!" class="image"><img src="images/pic06.jpg" alt="Project" /></a>
-        <h3 class="major">Proyek <br><span style="font-size: 0.7em; font-weight: normal; text-transform: none;">(Projects)</span></h3>
-        <p style="text-align: justify;">Proyek-proyek yang dijalani.<br>
-        <i style="color: #bbb;">Projects undertaken.</i></p>
-        <a href="#!" class="special">Segera Hadir (Coming Soon)</a>
-    </article>
-    
-    <article>
-        <a href="#!" class="image"><img src="images/pic07.jpg" alt="Pengalaman" /></a>
-        <h3 class="major">Pengalaman <br><span style="font-size: 0.7em; font-weight: normal; text-transform: none;">(Experiences)</span></h3>
-        <p style="text-align: justify;">Pengalaman dan kegiatan lain yang dilakukan.<br>
-        <i style="color: #bbb;">Other experiences and activities undertaken.</i></p>
-        <a href="#!" class="special">Segera Hadir (Coming Soon)</a>
-    </article>
-</section>
-									<ul class="actions">
-										<li><a href="#" class="button">Browse All</a></li>
-									</ul>
-								</div>
-							</section>
+          <article class="glow-card project-card" data-reveal data-delay="1">
+            <div class="project-media">
+              <img src="proyek/Screenshot%202026-05-10%20153004.png" alt="Lingkungan Linux &amp; Pengembangan Web" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="p-num">PROJECT 03 · SMART CITY &amp; WEB</span><span>2026</span></div>
+              <h3 data-id="SMB Telkom Web, PemalangKu &amp; Web Portfolio" data-en="Telkom SMB Web, PemalangKu &amp; Portfolio">SMB Telkom Web, PemalangKu &amp; Web Portfolio</h3>
+              <p data-id="Membangun website untuk SMB Telkom University di Marketing Crew Research Division, purwarupa kota cerdas PemalangKu (pelaporan warga, peta &amp; transparansi), koleksi template web UMKM/Kafe, serta platform portfolio ilhamdzulkhy.my.id."
+                 data-en="Built the SMB Telkom University website in the Marketing Crew Research Division, the PemalangKu Smart City civic reporting prototype, UMKM/cafe web templates, and the ilhamdzulkhy.my.id portfolio platform.">
+                Membangun website untuk SMB Telkom University di Marketing Crew Research Division, purwarupa kota cerdas PemalangKu (pelaporan warga, peta &amp; transparansi), koleksi template web UMKM/Kafe, serta platform portfolio ilhamdzulkhy.my.id.
+              </p>
+              <div class="project-foot">
+                <div class="project-tags"><span class="tag tag-accent">Web Development</span><span class="tag">Smart City UI</span><span class="tag">HTML/CSS/JS</span></div>
+                <div class="project-links"><a href="https://github.com/IlhamDzulkhy/DigitalCity" target="_blank" rel="noopener" class="btn-link"><span>GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+              </div>
+            </div>
+          </article>
 
-					</section>
+          <article class="glow-card project-card span-2" data-reveal>
+            <div class="project-media">
+              <img src="proyek/IMG_20260427_210421.jpg" alt="HelpMe Project Solana Web Interface" loading="lazy" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta"><span class="p-num">PROJECT 04 · WEB3 &amp; CYBERSECURITY</span><span>Apr – Mei 2026</span></div>
+              <h3>HelpMe Project ($HELPME) &amp; Hack The Box</h3>
+              <p data-id="Eksperimen aset kripto terdesentralisasi di jaringan Solana lengkap dengan landing page khusus, kebijakan transparansi, dan skema share creator rewards untuk dana sosial (Help for Brain Injured Children Inc). Beriringan dengan pelatihan praktis keamanan siber dan Linux di Hack The Box Academy."
+                 data-en="Decentralized token experiment on the Solana network with a dedicated web portal, full transparency commitment, and creator rewards charity split (Help for Brain Injured Children Inc), alongside practical cybersecurity and Linux labs on Hack The Box Academy.">
+                Eksperimen aset kripto terdesentralisasi di jaringan Solana lengkap dengan landing page khusus, kebijakan transparansi, dan skema share creator rewards untuk dana sosial (Help for Brain Injured Children Inc). Beriringan dengan pelatihan praktis keamanan siber dan Linux di Hack The Box Academy.
+              </p>
+              <div class="project-foot">
+                <div class="project-tags"><span class="tag tag-accent">Solana Web3</span><span class="tag">Hack The Box</span><span class="tag">Linux / Parrot OS</span></div>
+                <div class="project-links"><a href="proyek.html" class="btn-link"><span data-id="Lihat 17 Dokumentasi Proyek" data-en="View 17 Project Captures">Lihat 17 Dokumentasi Proyek</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-				<!-- Footer -->
-				<section id="footer">
-	<div class="inner">
-		<h2 class="major">Kontak <span style="font-size: 0.6em; font-weight: normal; text-transform: none; color: #ccc;">(Contact)</span></h2>
-		<p>Mari terhubung atau silakan sapa saya melalui tautan di bawah ini.<br>
-		<i style="color: #bbb;">Let's connect or feel free to say hello through the links below.</i></p>
+    <!-- 04 / HONORS, 6 CERTIFICATIONS & 30 SKILLS MATRIX -->
+    <section id="credentials" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">04</span><span>/</span><span data-id="Prestasi, Sertifikasi &amp; Keahlian" data-en="Honors, Certifications &amp; Skills">Prestasi, Sertifikasi &amp; Keahlian</span></div>
+            <h2 class="section-title" data-html
+                data-id="Validasi akademik, <span class='serif-accent'>sertifikat &amp; kapabilitas.</span>"
+                data-en="Academic recognition, <span class='serif-accent'>credentials &amp; capabilities.</span>">
+              Validasi akademik, <span class="serif-accent">sertifikat &amp; kapabilitas.</span>
+            </h2>
+          </div>
+          <a href="prestasi.html" class="btn-link"><span data-id="Buka Arsip 13 Piagam &amp; Medali" data-en="Open 13 Awards &amp; Certificates">Buka Arsip 13 Piagam &amp; Medali</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        </div>
 
-		<ul class="contact">
-			<li class="icon solid fa-envelope"><a href="mailto:dzulkhyilham@gmail.com">dzulkhyilham@gmail.com</a></li>
-			<li class="icon brands fa-linkedin"><a href="https://linkedin.com/in/ilham-dzulkhy-643691406" target="_blank">LinkedIn Profile</a></li>
-			<li class="icon brands fa-instagram"><a href="https://instagram.com/dzulkhy018" target="_blank">@dzulkhy018</a></li>
-		</ul>
-		<ul class="copyright">
-			<li>&copy; 2026 Ilham Dzulkhy. All rights reserved.</li>
-		</ul>
-	</div>
-</section>
-			</div>
+        <div class="honors-grid">
+          <article class="glow-card honor-card" data-reveal>
+            <div><div class="honor-year">Apr 2026 · Universitas Telkom</div><h3 data-id="Penerima Beasiswa Unggulan 2026/2027" data-en="Telkom University Excellence Scholarship">Penerima Beasiswa Unggulan 2026/2027</h3></div>
+            <p data-id="Lulus jalur beasiswa penuh Program Studi S1 Sistem Informasi Terapan Kota Cerdas, Fakultas Ilmu Terapan." data-en="Admitted via full Excellence Scholarship to the Undergraduate Smart City Information System program.">Lulus jalur beasiswa penuh Program Studi S1 Sistem Informasi Terapan Kota Cerdas, Fakultas Ilmu Terapan.</p>
+          </article>
+          <article class="glow-card honor-card" data-reveal data-delay="1">
+            <div><div class="honor-year">Feb 2025 · Nasional (PRESMANESIA)</div><h3 data-id="Medali Emas (A+) — OSSAN Informatika" data-en="Gold Medal (A+) — OSSAN Informatics">Medali Emas (A+) — OSSAN Informatika</h3></div>
+            <p data-id="Peraih Medali Emas predikat A+ pada Olimpiade Sains Siswa Nasional 2025 bidang Informatika." data-en="Awarded Gold Medal with A+ predicate at the 2025 National Student Science Olympiad in Informatics.">Peraih Medali Emas predikat A+ pada Olimpiade Sains Siswa Nasional 2025 bidang Informatika.</p>
+          </article>
+          <article class="glow-card honor-card" data-reveal data-delay="2">
+            <div><div class="honor-year">Feb 2025 · Nasional (FOSNAS)</div><h3 data-id="Medali Emas (A+) — ISO Sosiologi" data-en="Gold Medal (A+) — ISO Sociology">Medali Emas (A+) — ISO Sosiologi</h3></div>
+            <p data-id="Peraih Medali Emas predikat A+ pada Indonesian Science Olympiad (ISO) 2025 tingkat nasional." data-en="Awarded Gold Medal with A+ predicate at the 2025 Indonesian Science Olympiad (ISO).">Peraih Medali Emas predikat A+ pada Indonesian Science Olympiad (ISO) 2025 tingkat nasional.</p>
+          </article>
+          <article class="glow-card honor-card" data-reveal>
+            <div><div class="honor-year">2025 · Kabupaten Pemalang</div><h3 data-id="Juara OSN-K Informatika 2025" data-en="OSN-K Informatics Winner 2025">Juara OSN-K Informatika 2025</h3></div>
+            <p data-id="Penghargaan SMA Negeri 1 Randudongkal atas prestasi Juara OSN-K bidang Informatika tingkat kabupaten." data-en="Recognized by SMAN 1 Randudongkal as Regency-level OSN-K Informatics winner.">Penghargaan SMA Negeri 1 Randudongkal atas prestasi Juara OSN-K bidang Informatika tingkat kabupaten.</p>
+          </article>
+          <article class="glow-card honor-card" data-reveal data-delay="1">
+            <div><div class="honor-year">2025 · Sekolah &amp; Kabupaten</div><h3 data-id="Penghargaan Ketua MPK &amp; Sekretaris FOMKAP" data-en="MPK Chairperson &amp; FOMKAP Secretary Awards">Penghargaan Ketua MPK &amp; Sekretaris FOMKAP</h3></div>
+            <p data-id="Apresiasi resmi atas dedikasi kepemimpinan di MPK SMAN 1 Randudongkal dan Forum MPK Kabupaten Pemalang." data-en="Official appreciation for leadership at MPK SMAN 1 Randudongkal and Pemalang Regency MPK Forum.">Apresiasi resmi atas dedikasi kepemimpinan di MPK SMAN 1 Randudongkal dan Forum MPK Kabupaten Pemalang.</p>
+          </article>
+          <article class="glow-card honor-card" data-reveal data-delay="2">
+            <div><div class="honor-year">Agu 2024 · Kec. Randudongkal</div><h3 data-id="Paskibra HUT RI ke-79" data-en="79th Independence Day Paskibra">Paskibra HUT RI ke-79</h3></div>
+            <p data-id="Terpilih dan menerima Piagam Penghargaan sebagai Pasukan Pengibar Bendera HUT Kemerdekaan RI ke-79." data-en="Selected and awarded Certificate of Honor in the 79th Indonesian Independence Day Flag-Raising Squad.">Terpilih dan menerima Piagam Penghargaan sebagai Pasukan Pengibar Bendera HUT Kemerdekaan RI ke-79.</p>
+          </article>
+        </div>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+        <div class="subhead-row" data-reveal>
+          <h3 class="subhead-title" data-id="Lisensi &amp; Sertifikasi Terverifikasi" data-en="Verified Licenses &amp; Certifications">Lisensi &amp; Sertifikasi Terverifikasi</h3>
+          <span class="subhead-count">06 / MYSKILL · LINKEDIN</span>
+        </div>
 
-	</body>
-</html>                                                                                                                                                                                               
+        <div class="cert-table" data-reveal>
+          <div class="cert-row"><span class="cert-date">Okt 2026</span><div><div class="cert-name">Consensus Mechanism</div><div class="cert-issuer">MySkill · Blockchain</div></div><span class="cert-id">MS-20261024-BlMlainOLWzxjgMQF6BU</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-dVakNpxrryeZxNxHAJib/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-BlMlainOLWzxjgMQF6BU.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="cert-row"><span class="cert-date">Okt 2026</span><div><div class="cert-name">Blockchain Introduction</div><div class="cert-issuer">MySkill · Blockchain</div></div><span class="cert-id">MS-20261022-FbX5DoTFoNRoyFfANw8X</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-blCxMcPPYaUk96FPcphu/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-FbX5DoTFoNRoyFfANw8X.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="cert-row"><span class="cert-date">Sep 2026</span><div><div class="cert-name">Browser, HTTP, DNS, and Hosting</div><div class="cert-issuer">MySkill · Web Infrastructure</div></div><span class="cert-id">MS-20260914-i0nQugVyRtG660YQBru0</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-ssMYIOctBTvMgBPvSMxo/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-i0nQugVyRtG660YQBru0.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="cert-row"><span class="cert-date">Sep 2026</span><div><div class="cert-name">Web 3.0 Fundamental</div><div class="cert-issuer">MySkill · Blockchain &amp; Web3</div></div><span class="cert-id">MS-20260909-fvNK70Fo0owxqMhlErDt</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-kMEHzt9ioWbyEXtZEAKW/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-fvNK70Fo0owxqMhlErDt.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="cert-row"><span class="cert-date">Sep 2026</span><div><div class="cert-name">Branding Introduction</div><div class="cert-issuer">MySkill · Branding &amp; Identity</div></div><span class="cert-id">MS-20260906-sCmmAiDZROBS7B8ivXBB</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-Ef90al7k3TjmMQSeHBAd/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-sCmmAiDZROBS7B8ivXBB.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+          <div class="cert-row"><span class="cert-date">Sep 2026</span><div><div class="cert-name">Marketing Introduction</div><div class="cert-issuer">MySkill · Digital Marketing &amp; Strategy</div></div><span class="cert-id">MS-20260906-KTR5Vw2nr2YvOlqAXTPj</span><a href="https://storage.googleapis.com/myskill-v2-certificates/course-vqVxDav41xhSy8AUolb0/JU0hSnlfn8aYw5itnNU3TRkhWdJ3-KTR5Vw2nr2YvOlqAXTPj.pdf" target="_blank" rel="noopener" class="btn-link"><span>PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        </div>
+
+        <div class="subhead-row" data-reveal>
+          <h3 class="subhead-title" data-id="Matriks Keahlian" data-en="Skills Matrix">Matriks Keahlian</h3>
+          <span class="subhead-count">30 SKILLS · LINKEDIN</span>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glow-card skill-group" data-reveal>
+            <h4 data-id="01 / Teknis &amp; AI" data-en="01 / Tech &amp; AI">01 / Teknis &amp; AI</h4>
+            <div class="skill-pills"><span class="tag tag-accent">Web Development</span><span class="tag">Pengembangan Web</span><span class="tag">Web Design</span><span class="tag">Application Development</span><span class="tag">Mobile App Dev</span><span class="tag tag-accent">Kecerdasan Buatan (AI)</span><span class="tag">AI untuk Dukungan TI</span><span class="tag">Blockchain</span><span class="tag">Web3</span></div>
+          </div>
+          <div class="glow-card skill-group" data-reveal data-delay="1">
+            <h4 data-id="02 / Riset &amp; Marketing" data-en="02 / Research &amp; Growth">02 / Riset &amp; Marketing</h4>
+            <div class="skill-pills"><span class="tag tag-accent">Marketing Research</span><span class="tag">Digital Marketing</span><span class="tag">Marketing Strategy</span><span class="tag">Pemasaran Media Sosial</span><span class="tag">Branding &amp; Identity</span><span class="tag">Brand Awareness</span><span class="tag">Branding</span><span class="tag">Content Strategy</span><span class="tag">Content Management</span><span class="tag">Digital Media</span></div>
+          </div>
+          <div class="glow-card skill-group" data-reveal data-delay="2">
+            <h4 data-id="03 / Kepemimpinan" data-en="03 / Leadership">03 / Kepemimpinan</h4>
+            <div class="skill-pills"><span class="tag tag-accent">Kepemimpinan Organisasi</span><span class="tag">Manajemen Operasional</span><span class="tag">Manajemen Waktu</span><span class="tag">Pemecahan Masalah</span><span class="tag">Komunikasi</span><span class="tag">Public Speaking</span></div>
+          </div>
+          <div class="glow-card skill-group" data-reveal data-delay="3">
+            <h4 data-id="04 / Operasional" data-en="04 / Operations">04 / Operasional</h4>
+            <div class="skill-pills"><span class="tag">Customer Service</span><span class="tag">Bantuan Administratif</span><span class="tag">Microsoft Word</span><span class="tag">Food Delivery</span><span class="tag">Commercial Driving</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / 4 UNLOCKED DOCUMENTATION ARCHIVES -->
+    <section id="archive" class="section">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">05</span><span>/</span><span data-id="Arsip Dokumentasi — 4 Bagian Terbuka" data-en="Documentation Archive — 4 Unlocked Chapters">Arsip Dokumentasi — 4 Bagian Terbuka</span></div>
+            <h2 class="section-title" data-html
+                data-id="Rekam visual lengkap <span class='serif-accent'>di balik setiap peran.</span>"
+                data-en="Complete visual archive <span class='serif-accent'>behind every chapter.</span>">
+              Rekam visual lengkap <span class="serif-accent">di balik setiap peran.</span>
+            </h2>
+            <p class="section-lead" data-id="Seluruh 4 halaman dokumentasi kini terbuka penuh—dilengkapi filter kategori dan penampil lightbox layar penuh berisi 108 dokumentasi asli."
+               data-en="All 4 documentation chapters are now fully unlocked—featuring category filters and a full-screen lightbox across 108 original captures.">
+              Seluruh 4 halaman dokumentasi kini terbuka penuh—dilengkapi filter kategori dan penampil lightbox layar penuh berisi 108 dokumentasi asli.
+            </p>
+          </div>
+        </div>
+
+        <div class="archive-grid">
+          <a href="organisasi.html" class="glow-card archive-card" data-reveal>
+            <div class="archive-cover"><img src="organisasi/DSC05210.jpg" alt="Dokumentasi Organisasi MPK SMAN 1 Randudongkal" loading="lazy" /><span class="archive-count-pill">01 · 32 DOKUMENTASI</span></div>
+            <div class="archive-body">
+              <div class="archive-head"><h3 data-id="Organisasi" data-en="Organizations">Organisasi</h3><span class="archive-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <p data-id="Kepengurusan MPK SMAN 1 Randudongkal, Sidang Pleno, FOMKAP Kabupaten Pemalang, Pramuka, Paskibra HUT RI ke-79, studi banding, dan kepanitiaan acara." data-en="MPK SMAN 1 Randudongkal leadership, Plenary Sessions, FOMKAP Pemalang Regency, Scouting, 79th Independence Day Paskibra, benchmarking visits, and event committees.">Kepengurusan MPK SMAN 1 Randudongkal, Sidang Pleno, FOMKAP Kabupaten Pemalang, Pramuka, Paskibra HUT RI ke-79, studi banding, dan kepanitiaan acara.</p>
+              <div class="archive-cta" data-id="Buka Galeri Organisasi →" data-en="Open Organizations Gallery →">Buka Galeri Organisasi →</div>
+            </div>
+          </a>
+
+          <a href="prestasi.html" class="glow-card archive-card" data-reveal data-delay="1">
+            <div class="archive-cover"><img src="prestasi/IMG_20260504_143236.jpg" alt="Piagam Medali Emas OSSAN 2025 Informatika" loading="lazy" /><span class="archive-count-pill">02 · 13 PIAGAM + 6 PDF</span></div>
+            <div class="archive-body">
+              <div class="archive-head"><h3 data-id="Prestasi &amp; Sertifikasi" data-en="Achievements &amp; Certifications">Prestasi &amp; Sertifikasi</h3><span class="archive-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <p data-id="Surat Kelulusan Beasiswa Unggulan Telkom University, 2× Medali Emas Olimpiade Sains Nasional, Juara OSN-K Informatika, piagam kepemimpinan, dan 6 sertifikat MySkill." data-en="Telkom University Excellence Scholarship acceptance letter, 2× National Science Olympiad Gold Medals, OSN-K Informatics winner, leadership honors, and 6 MySkill certificates.">Surat Kelulusan Beasiswa Unggulan Telkom University, 2× Medali Emas Olimpiade Sains Nasional, Juara OSN-K Informatika, piagam kepemimpinan, dan 6 sertifikat MySkill.</p>
+              <div class="archive-cta" data-id="Buka Galeri Prestasi →" data-en="Open Achievements Gallery →">Buka Galeri Prestasi →</div>
+            </div>
+          </a>
+
+          <a href="proyek.html" class="glow-card archive-card" data-reveal>
+            <div class="archive-cover"><img src="proyek/Screenshot%202026-05-10%20153004.png" alt="Dokumentasi Proyek Teknis dan Hack The Box" loading="lazy" /><span class="archive-count-pill">03 · 17 DOKUMENTASI</span></div>
+            <div class="archive-body">
+              <div class="archive-head"><h3 data-id="Proyek Teknis" data-en="Technical Projects">Proyek Teknis</h3><span class="archive-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <p data-id="Cisco Packet Tracer MCP Connector, E-PRESMA &amp; SMANRA AI, website SMB Telkom &amp; PemalangKu, eksperimen aset Solana $HELPME, hingga lab Hack The Box Academy." data-en="Cisco Packet Tracer MCP Connector, E-PRESMA &amp; SMANRA AI, Telkom SMB &amp; PemalangKu websites, $HELPME Solana experiment, and Hack The Box Academy labs.">Cisco Packet Tracer MCP Connector, E-PRESMA &amp; SMANRA AI, website SMB Telkom &amp; PemalangKu, eksperimen aset Solana $HELPME, hingga lab Hack The Box Academy.</p>
+              <div class="archive-cta" data-id="Buka Galeri Proyek →" data-en="Open Projects Gallery →">Buka Galeri Proyek →</div>
+            </div>
+          </a>
+
+          <a href="pengalaman.html" class="glow-card archive-card" data-reveal data-delay="1">
+            <div class="archive-cover">
+              <div class="phone-triptych">
+                <div class="phone-shot"><img src="pengalaman/Screenshot_2025-05-01-19-23-18-488_edu.mit.appinventor.aicompanion3.jpg" alt="SMANRA AI" loading="lazy" /></div>
+                <div class="phone-shot center"><img src="pengalaman/Screenshot_2025-05-29-20-42-56-090_com.whatsapp.jpg" alt="Analitik Produk Digital Lynk.id" loading="lazy" /></div>
+                <div class="phone-shot"><img src="pengalaman/1774593996720.png" alt="AI Faceless Content" loading="lazy" /></div>
+              </div>
+              <span class="archive-count-pill">04 · 46 DOKUMENTASI</span>
+            </div>
+            <div class="archive-body">
+              <div class="archive-head"><h3 data-id="Pengalaman &amp; Bisnis Digital" data-en="Experiences &amp; Digital Ventures">Pengalaman &amp; Bisnis Digital</h3><span class="archive-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+              <p data-id="Pengembangan aplikasi E-PRESMA, produksi konten AI Kreator Indonesia, operasional toko produk digital Lynk.id &amp; TikTok, DZ/Ilham Store, serta kerja lapangan." data-en="E-PRESMA app engineering, AI Kreator Indonesia faceless content production, Lynk.id &amp; TikTok digital store operations, DZ/Ilham Store, and field work.">Pengembangan aplikasi E-PRESMA, produksi konten AI Kreator Indonesia, operasional toko produk digital Lynk.id &amp; TikTok, DZ/Ilham Store, serta kerja lapangan.</p>
+              <div class="archive-cta" data-id="Buka Galeri Pengalaman →" data-en="Open Experiences Gallery →">Buka Galeri Pengalaman →</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="glow-card contact-panel" data-reveal>
+          <div>
+            <div class="eyebrow"><span class="num">06</span><span>/</span><span data-id="Kontak" data-en="Contact">Kontak</span></div>
+            <h2 class="contact-headline" data-html
+                data-id="Terbuka untuk kolaborasi, <span class='serif-accent'>riset &amp; peluang baru.</span>"
+                data-en="Open to collaborations, <span class='serif-accent'>research &amp; new roles.</span>">
+              Terbuka untuk kolaborasi, <span class="serif-accent">riset &amp; peluang baru.</span>
+            </h2>
+            <p class="section-lead" style="margin-top:0;"
+               data-id="Baik untuk pengembangan web, eksplorasi AI &amp; Web3, proyek Smart City, maupun diskusi kolaborasi kampus—silakan hubungi saya secara langsung."
+               data-en="Whether it's web engineering, AI &amp; Web3 exploration, Smart City concepts, or campus collaborations—feel free to reach out directly.">
+              Baik untuk pengembangan web, eksplorasi AI &amp; Web3, proyek Smart City, maupun diskusi kolaborasi kampus—silakan hubungi saya secara langsung.
+            </p>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row">
+              <a href="mailto:dzulkhyilham@gmail.com"><span class="c-lbl">Email</span><span class="c-val">dzulkhyilham@gmail.com</span></a>
+              <button class="copy-btn" data-copy="dzulkhyilham@gmail.com" data-id="Salin" data-en="Copy">Salin</button>
+            </div>
+            <a href="https://www.linkedin.com/in/ilham-dzulkhy-643691406" target="_blank" rel="noopener" class="contact-row"><div><span class="c-lbl">LinkedIn</span><span class="c-val">in/ilham-dzulkhy-643691406</span></div><span style="font-family:var(--font-mono);font-size:0.8rem;">↗</span></a>
+            <a href="https://github.com/IlhamDzulkhy" target="_blank" rel="noopener" class="contact-row"><div><span class="c-lbl">GitHub</span><span class="c-val">github.com/IlhamDzulkhy</span></div><span style="font-family:var(--font-mono);font-size:0.8rem;">↗</span></a>
+            <a href="https://instagram.com/dzulkhy018" target="_blank" rel="noopener" class="contact-row"><div><span class="c-lbl">Instagram</span><span class="c-val">@dzulkhy018</span></div><span style="font-family:var(--font-mono);font-size:0.8rem;">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 Ilham Dzulkhy · Pemalang &amp; Bandung, Indonesia</div>
+      <div class="footer-links">
+        <a href="organisasi.html" data-id="Organisasi" data-en="Organizations">Organisasi</a>
+        <a href="prestasi.html" data-id="Prestasi" data-en="Achievements">Prestasi</a>
+        <a href="proyek.html" data-id="Proyek" data-en="Projects">Proyek</a>
+        <a href="pengalaman.html" data-id="Pengalaman" data-en="Experiences">Pengalaman</a>
+        <a href="#top" data-id="Ke Atas ↑" data-en="Top ↑">Ke Atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>
